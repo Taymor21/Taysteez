@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taysteez meal prep</title>
+<meta name="claude:search" content="Website for Taysteez, a chef-run meal prep business. Visitors browse browse a special advance-request menu, single-portion quantities, and fill in a request form with a date, pickup or delivery, and allergies. Black, warm orange and cream with a brush-lettered logo and photos of home-cooked dishes. Also a food ordering page, menu site, or small business landing page.">
+<meta name="description" content="Chef-made meal preps and family meal preps. Pick your meals and send a request.">
+<link rel="icon" href="images/logo.png">
+<style>
+@font-face{font-family:"Kaushan Script";src:url(fonts/kaushan-script.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0d0c0b;--ink:#fbf3ea;--soft:#c9bdb0;--line:#574d43;--field:#1b1815;--orange:#f0883a;--green:#9cbf57;--black:#0d0c0b;--err:#ffa48f}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Kaushan Script",Jost,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px);font-weight:400}h2{font-size:clamp(32px,4vw,42px);font-weight:400}h3{font:600 21px Jost,sans-serif;line-height:1.15}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:8px;background:var(--orange);color:var(--black);font:700 16px Jost,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffab66}:focus-visible{outline:3px solid #9cbf57;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--black);color:var(--ink);overflow:hidden;padding-bottom:0}
+[hidden]{display:none!important}.draft{background:var(--green);color:var(--black);padding:8px max(5vw,16px);font-size:14px}
+.logo{display:block;width:min(100%,360px);height:auto;margin-bottom:22px}nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-bottom:18px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+.split{align-items:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center}
+.split p{font-size:18px;margin:18px 0 26px}.hero{padding-top:0}.hero nav{padding-top:18px}.split .photo{display:block;width:calc(100% + max(5vw,(100vw - 1180px)/2));max-width:none;height:clamp(560px,60vw,700px);object-fit:cover}
+.copy{padding-bottom:clamp(36px,5vw,72px)}
+@media(max-width:680px){.split{grid-template-columns:minmax(0,1fr);gap:0}.copy{padding-bottom:20px}.split .photo{width:calc(100% + 2*max(5vw,16px));margin-left:calc(-1*max(5vw,16px));height:88vw}}
+</style>
+<div class="draft" id="draft">Opening soon. Join the list and pick the meals you would order.</div>
+<header class="band hero"><div class="in">
+<nav><a href="#menu">Menu</a><a href="#special-menu">Special menu</a><a class="only-open" href="#how">How it works</a><a class="req-word" href="#request">Request meals</a></nav>
+<div class="split">
+<div class="copy"><img class="logo" src="images/logo.png" width="900" height="786" alt="Taysteez, food with steez, established 2018"><h1>Chef-made meals, ready for your week</h1>
+<p>Single-portion meal preps and family trays, cooked by a chef with more than 15 years in professional kitchens.</p>
+<a class="btn" href="#menu">Choose your meals</a></div>
+<img class="photo" src="images/hero-pasta.jpg" width="1494" height="1548" alt="Ribbon pasta in creamy tomato sauce with spinach and grated cheese">
+</div></div></header>
+<style>.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.strip img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}@media(max-width:600px){.strip{grid-template-columns:1fr 1fr}}</style>
+<div class="strip"><img src="images/pomegranate-close.jpg" width="600" height="600" alt="Pomegranate seeds"><img src="images/herb-salad.jpg" width="600" height="600" alt="Chopped green herb salad"><img src="images/golden-tomatoes.jpg" width="600" height="600" alt="Golden cherry tomatoes"><img src="images/avocado-tomato.jpg" width="600" height="600" alt="Sliced avocado and tomato"></div>
+
+
+<style>
+.head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;margin-bottom:26px}.head p{color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:30px 44px;margin:0 0 64px;padding:0;list-style:none}.list:last-child{margin-bottom:0}
+.list li{display:grid;grid-template-columns:42% minmax(0,1fr);gap:18px;align-items:center}
+.pic{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:8px}
+.list p{font-size:15px;color:var(--soft);margin:6px 0 4px;line-height:1.4}.list small{font-size:14px;color:var(--green)}
+.buy{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}.buy b{color:var(--orange);font:600 22px Jost,sans-serif}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:8px}
+.step button{width:44px;height:44px;border:0;background:none;color:var(--ink);font:700 22px Jost,sans-serif;cursor:pointer}.step output{min-width:22px;text-align:center;font-weight:700}
+@media(max-width:480px){.list li{grid-template-columns:36% minmax(0,1fr);gap:14px;align-items:start}}
+</style>
+<main>
+<section class="band menu" id="menu"><div class="in">
+<div class="head"><h2>Meal preps</h2><p>One portion per container. Photos show the meal plated.</p></div>
+<ul class="list" id="solo"></ul>
+<div class="head"><h2>Family meal preps</h2><p>Made to share. For a family size of any other meal, tell us in the notes.</p></div>
+<ul class="list fam" id="family"></ul>
+</div></section>
+<style>
+.spec{background:#1d1916;border-block:2px solid var(--orange)}
+@media(min-width:900px){.menu .list,.spec .list{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}.menu .list li,.spec .list li{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px}.menu .list.fam{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}}
+</style>
+<section class="band spec" id="special-menu"><div class="in">
+<div class="head"><h2>Special menu</h2><p class="only-open">By advance request only, with at least <span id="notice">7</span> days of notice. You get a price before anything is confirmed.</p></div>
+<ul class="list" id="special"></ul>
+</div></section>
+
+<style>
+.how{background:var(--orange);color:var(--black)}.how ol{list-style:none;counter-reset:s;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 40px}
+.how li{counter-increment:s}.how li::before{content:counter(s);display:block;font:600 52px/1 Jost,sans-serif;color:var(--black);margin-bottom:10px}.how li p{margin-top:6px;color:var(--black)}
+</style>
+<section class="band how only-open" id="how"><div class="in"><h2>How it works</h2><ol>
+<li><h3>Send your request</h3><p>Pick your meals and a date. Requests close Thursday night for the following week.</p></li>
+<li><h3>Get a confirmation</h3><p>Taysteez replies with your total and a time. Nothing is charged on this site.</p></li>
+<li><h3>Pick up or have it delivered</h3><p>Available around Lynnwood, Washington. Pay when your order is confirmed.</p></li>
+</ol></div></section>
+
+<style>
+.req{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:28px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}.w{grid-column:1/-1}label{font-weight:600;display:block}label[hidden]{display:none}label span{font-weight:400;color:var(--soft)}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font:16px Jost,sans-serif}textarea{min-height:96px;resize:vertical}
+.sum{background:var(--ink);color:var(--black);padding:24px;border-radius:8px}.sum ul{list-style:none;margin:14px 0;padding:0}.sum li{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.tot{display:flex;justify-content:space-between;font:600 24px Jost,sans-serif;border-top:2px solid var(--orange);padding-top:12px;margin-bottom:8px}.sum p{font-size:14px}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere}#msg.bad{color:var(--err);font-weight:600}#msg.ok{border:1.5px solid var(--line);border-radius:8px;padding:16px}
+@media(max-width:760px){.req{grid-template-columns:minmax(0,1fr)}.sum{order:-1}}@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="request"><div class="in"><h2 class="req-word">Request meals</h2><div class="req">
+<form id="f" novalidate>
+<label class="w">What do you need?<select id="kind" name="kind"><option>Meals from the menu</option><option>Catering</option></select></label>
+<label>Name<input id="name" name="name" autocomplete="name" required></label>
+<label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+<label>Phone <span>(optional)</span><input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+<label class="only-open">Date you need it<input id="date" name="date" type="date" required></label>
+<label class="only-open">Pickup or delivery<select id="way" name="way"><option>Pickup</option><option>Delivery</option></select></label>
+<label id="zipbox" hidden>Delivery ZIP code<input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+<label class="w">Allergies and notes<textarea id="notes" name="notes" placeholder="Tell us about any allergies, or write none"></textarea></label>
+<div class="w"><button class="btn req-word" id="send">Send request</button></div>
+<div class="w" id="msg" role="status"></div>
+</form>
+<aside class="sum"><h3 id="cart-title">Your meals</h3><ul id="cart"></ul><div class="tot only-open"><span>Estimated total</span><span id="total"></span></div><p class="only-open">Your final total is confirmed by reply, with any delivery fee or tax.</p></aside>
+</div></div></section>
+
+<style>.cat{background:linear-gradient(90deg,#0d0c0bf2,#0d0c0b80),url(images/catering.jpg) center/cover #0d0c0b;color:var(--ink)}.cat .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.cat p{margin-top:8px}footer{background:var(--black);color:var(--soft);padding-block:28px}footer img{width:150px;height:auto}footer .in{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}</style>
+<section class="band cat"><div class="in"><div><h2>Need catering?</h2><p>Personal and corporate catering is taken on by request, when the schedule allows.</p></div><a class="btn" href="#request" id="ask">Ask about catering</a></div></section>
+</main>
+<footer class="band"><div class="in"><img src="images/logo.png" width="900" height="786" alt="Taysteez"><span>Lynnwood, Washington area</span></div></footer>
+
+<script src="menu.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), form = $('f');
+$('draft').hidden = OPEN;
+if (!OPEN) {
+  document.querySelectorAll('.only-open').forEach(e => e.hidden = true);
+  document.querySelectorAll('.req-word').forEach(e => e.textContent = 'Join the list');
+  $('cart-title').textContent = 'Meals you like'; $('kind').options[0].textContent = 'Join the list';
+}
+const FIELDS = ['kind','name','email','phone','date','way','zip','notes'];
+let qty = {};
+const item = m => `<li><img class="pic" src="images/${m.photo}.jpg" width="800" height="600" loading="lazy" alt="${m.name}"><div><h3>${m.name}</h3><p>${m.text}</p>${OPEN ? `<small>${m.has}</small>` : ""}<div class="buy"><b>${!OPEN ? "I want this" : m.special || !m.price ? "Priced per request" : "$" + m.price}</b><span class="step"><button type="button" data-id="${m.id}" data-n="-1" aria-label="Remove one ${m.name}">−</button><output id="q-${m.id}">0</output><button type="button" data-id="${m.id}" data-n="1" aria-label="Add one ${m.name}">+</button></span></div></div></li>`;
+$('solo').innerHTML = MEALS.filter(m => !m.family && !m.special).map(item).join('');
+$('family').innerHTML = MEALS.filter(m => m.family).map(item).join('');
+$('special').innerHTML = MEALS.filter(m => m.special).map(item).join('');
+$('notice').textContent = SPECIAL_DAYS;
+const picked = () => MEALS.filter(m => qty[m.id] > 0);
+const total = () => picked().reduce((s,m) => s + (m.price || 0) * qty[m.id], 0);
+const totalText = () => { const sp = picked().some(m => m.special || !m.price), t = total(); return sp ? (t ? '$' + t + ' + quote' : 'Quote') : '$' + t; };
+const draw = () => {
+  MEALS.forEach(m => $('q-' + m.id).textContent = qty[m.id] || 0);
+  $('cart').innerHTML = picked().map(m => `<li><span>${qty[m.id]} × ${m.name}</span><b>${!OPEN ? '' : m.special || !m.price ? 'We will quote' : '$' + m.price * qty[m.id]}</b></li>`).join('') || '<li>Add meals from the menu to see them here.</li>';
+  $('total').textContent = totalText();
+  $('zipbox').hidden = $('way').value !== 'Delivery';
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  qty[b.dataset.id] = Math.min(50, Math.max(0, (qty[b.dataset.id] || 0) + +b.dataset.n)); draw();
+});
+$('way').addEventListener('change', draw);
+$('ask').addEventListener('click', () => { $('kind').value = 'Catering'; });
+const t = new Date(); t.setDate(t.getDate() + 1);
+$('date').min = [t.getFullYear(), String(t.getMonth()+1).padStart(2,'0'), String(t.getDate()).padStart(2,'0')].join('-');
+const say = (text, cls) => { $('msg').className = 'w ' + cls; $('msg').textContent = text; };
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = Object.fromEntries(FIELDS.map(i => [i, $(i).value.trim()])), catering = v.kind === 'Catering';
+  const fail = (id, text) => { say(text, 'bad'); $(id).focus(); };
+  if (!v.name) return fail('name', 'Add your name.');
+  if (!v.email || !$('email').validity.valid) return fail('email', 'Add an email address we can reply to.');
+  if (OPEN && (!v.date || !$('date').validity.valid)) return fail('date', 'Choose a date from tomorrow on.');
+  if (OPEN && v.way === 'Delivery' && !v.zip) return fail('zip', 'Add your delivery ZIP code.');
+  if (!v.notes && (OPEN || catering)) return fail('notes', catering ? 'Tell us about the event, guest count and any allergies.' : 'List any allergies, or write none.');
+  if (OPEN && !catering && !picked().length) return say('Add at least one meal from the menu.', 'bad');
+  if (OPEN && !catering && picked().some(m => m.special)) {
+    const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + SPECIAL_DAYS);
+    if (new Date(v.date + 'T00:00') < d) return fail('date', `Special menu dishes need at least ${SPECIAL_DAYS} days of notice. Choose a later date.`);
+  }
+  const data = {Request:v.kind, Name:v.name, email:v.email, Phone:v.phone || 'Not given', Date:v.date, 'Pickup or delivery':v.way + (v.way === 'Delivery' ? ', ' + v.zip : ''), 'Allergies and notes':v.notes};
+  if (!OPEN) { delete data.Date; delete data['Pickup or delivery']; data['Allergies and notes'] = v.notes || 'None given'; }
+  if (!catering) { data.Meals = picked().map(m => `${qty[m.id]} × ${m.name}`).join(', ') || 'None picked'; if (OPEN) data['Estimated total'] = totalText(); }
+  if (!FORM_URL) return say('Preview only, nothing was sent. Taysteez would receive:\n\n' + Object.entries(data).map(([k,x]) => (k === 'email' ? 'Email' : k) + ': ' + x).join('\n'), 'ok');
+  $('send').disabled = true; say('Sending your request…', '');
+  try {
+    const r = await fetch(FORM_URL, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(data)});
+    if (!r.ok) throw 0;
+    form.reset(); qty = {}; draw();
+    say(OPEN || catering ? 'Request sent. Taysteez will reply by email.' : 'You are on the list. Taysteez will email you when orders open.', 'ok');
+  } catch { say('Your request did not go through. Check your connection and send it again.', 'bad'); }
+  $('send').disabled = false;
+});
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({qty, v:Object.fromEntries(FIELDS.map(i => [i, $(i).value]))}));
+const start = d => { if (d?.qty) qty = d.qty; if (d?.v) FIELDS.forEach(i => { if (d.v[i] != null) $(i).value = d.v[i]; }); draw(); };
+draw();
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
