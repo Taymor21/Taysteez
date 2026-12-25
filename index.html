@@ -34,6 +34,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;tex
 .copy{padding-bottom:clamp(36px,5vw,72px)}
 @media(max-width:680px){.split{grid-template-columns:minmax(0,1fr);gap:0}.copy{padding-bottom:20px}.split .photo{width:calc(100% + 2*max(5vw,16px));margin-left:calc(-1*max(5vw,16px));height:88vw}}
 </style>
+<div class="frame">
 <div class="draft" id="draft">Opening soon. Join the list and pick the meals you would order.</div>
 <header class="band hero"><div class="in">
 <nav><a href="#menu">Menu</a><a href="#special-menu">Special menu</a><a class="only-open" href="#how">How it works</a><a class="req-word" href="#request">Request meals</a></nav>
@@ -41,7 +42,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;tex
 <div class="copy"><img class="logo" src="images/logo.png" width="900" height="786" alt="Taysteez, food with steez, established 2018"><h1>Chef-made meals, ready for your week</h1>
 <p>Single-portion meal preps and family trays, cooked by a chef with more than 15 years in professional kitchens.</p>
 <a class="btn" href="#menu">Choose your meals</a></div>
-<img class="photo" src="images/hero-pasta.jpg" width="1494" height="1548" alt="Ribbon pasta in creamy tomato sauce with spinach and grated cheese">
+<img class="photo" src="images/hero-table.jpg" width="1400" height="1400" alt="Breakfast table with a skillet of eggs and greens, toast, olives and fresh vegetables">
 </div></div></header>
 <style>.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.strip img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}@media(max-width:600px){.strip{grid-template-columns:1fr 1fr}}</style>
 <div class="strip"><img src="images/pomegranate-close.jpg" width="600" height="600" alt="Pomegranate seeds"><img src="images/herb-salad.jpg" width="600" height="600" alt="Chopped green herb salad"><img src="images/golden-tomatoes.jpg" width="600" height="600" alt="Golden cherry tomatoes"><img src="images/avocado-tomato.jpg" width="600" height="600" alt="Sliced avocado and tomato"></div>
@@ -112,6 +113,22 @@ input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;pa
 <section class="band cat"><div class="in"><div><h2>Need catering?</h2><p>Personal and corporate catering is taken on by request, when the schedule allows.</p></div><a class="btn" href="#request" id="ask">Ask about catering</a></div></section>
 </main>
 <footer class="band"><div class="in"><img src="images/logo.png" width="900" height="786" alt="Taysteez"><span>Lynnwood, Washington area</span></div></footer>
+</div>
+<style>
+/* frame around the whole site, with photos kept inside it */
+body{--g:clamp(16px,4vw,56px);padding:clamp(8px,2.5vw,32px)}
+.frame{max-width:1280px;margin:auto;border:2px solid var(--orange);border-radius:20px;overflow:clip}
+.band,.draft{padding-inline:var(--g)}
+.hero{padding-bottom:0}.split{padding-bottom:var(--g)}.copy{padding-bottom:0}
+.split .photo{width:100%;margin:0;height:clamp(420px,50vw,620px);border-radius:14px}
+.strip{gap:14px;padding:0 var(--g) 8px}.strip img{border-radius:10px}
+.cat{margin:0 var(--g) var(--g);border-radius:14px;padding:clamp(24px,4vw,48px)}
+.tag{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:6px;background:var(--green);color:var(--black);font-weight:600;font-size:14px}
+@media(min-width:900px){
+.menu #solo{grid-template-columns:repeat(6,minmax(0,1fr))}.menu #solo li{grid-column:span 2}.menu #solo li:nth-child(-n+2){grid-column:span 3}
+.menu .list.fam{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}}
+@media(max-width:680px){.split{gap:26px}.split .photo{height:76vw}.strip{gap:8px}.frame{border-radius:14px}}
+</style>
 
 <script src="menu.js"></script>
 <script>
@@ -125,7 +142,7 @@ if (!OPEN) {
 }
 const FIELDS = ['kind','name','email','phone','date','way','zip','notes'];
 let qty = {};
-const item = m => `<li><img class="pic" src="images/${m.photo}.jpg" width="800" height="600" loading="lazy" alt="${m.name}"><div><h3>${m.name}</h3><p>${m.text}</p>${OPEN ? `<small>${m.has}</small>` : ""}<div class="buy"><b>${!OPEN ? "I want this" : m.special || !m.price ? "Priced per request" : "$" + m.price}</b><span class="step"><button type="button" data-id="${m.id}" data-n="-1" aria-label="Remove one ${m.name}">−</button><output id="q-${m.id}">0</output><button type="button" data-id="${m.id}" data-n="1" aria-label="Add one ${m.name}">+</button></span></div></div></li>`;
+const item = m => `<li><img class="pic" src="images/${m.photo}.jpg" width="800" height="600" loading="lazy" alt="${m.name}"><div>${m.badge ? `<span class="tag">${m.badge}</span>` : ""}<h3>${m.name}</h3><p>${m.text}</p>${OPEN ? `<small>${m.has}</small>` : ""}<div class="buy"><b>${!OPEN ? "I want this" : m.special || !m.price ? "Priced per request" : "$" + m.price}</b><span class="step"><button type="button" data-id="${m.id}" data-n="-1" aria-label="Remove one ${m.name}">−</button><output id="q-${m.id}">0</output><button type="button" data-id="${m.id}" data-n="1" aria-label="Add one ${m.name}">+</button></span></div></div></li>`;
 $('solo').innerHTML = MEALS.filter(m => !m.family && !m.special).map(item).join('');
 $('family').innerHTML = MEALS.filter(m => m.family).map(item).join('');
 $('special').innerHTML = MEALS.filter(m => m.special).map(item).join('');
