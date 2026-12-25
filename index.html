@@ -42,7 +42,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;tex
 <div class="copy"><img class="logo" src="images/logo.png" width="900" height="786" alt="Taysteez, food with steez, established 2018"><h1>Chef-made meals, ready for your week</h1>
 <p>Single-portion meal preps and family trays, cooked by a chef with more than 15 years in professional kitchens.</p>
 <a class="btn" href="#menu">Choose your meals</a></div>
-<img class="photo" src="images/hero-table.jpg" width="1400" height="1400" alt="Breakfast table with a skillet of eggs and greens, toast, olives and fresh vegetables">
+
 </div></div></header>
 <style>.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.strip img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}@media(max-width:600px){.strip{grid-template-columns:1fr 1fr}}</style>
 <div class="strip"><img src="images/pomegranate-close.jpg" width="600" height="600" alt="Pomegranate seeds"><img src="images/herb-salad.jpg" width="600" height="600" alt="Chopped green herb salad"><img src="images/golden-tomatoes.jpg" width="600" height="600" alt="Golden cherry tomatoes"><img src="images/avocado-tomato.jpg" width="600" height="600" alt="Sliced avocado and tomato"></div>
@@ -63,7 +63,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;tex
 <section class="band menu" id="menu"><div class="in">
 <div class="head"><h2>Meal preps</h2><p>One portion per container. Photos show the meal plated.</p></div>
 <ul class="list" id="solo"></ul>
-<div class="head"><h2>Family meal preps</h2><p>Made to share. For a family size of any other meal, tell us in the notes.</p></div>
+<div class="head"><h2>Family meal preps</h2><p>Made to share. Any pizza can be made on a crust of ground chicken instead of dough.</p></div>
 <ul class="list fam" id="family"></ul>
 </div></section>
 <style>
@@ -102,6 +102,7 @@ input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;pa
 <label class="only-open">Date you need it<input id="date" name="date" type="date" required></label>
 <label class="only-open">Pickup or delivery<select id="way" name="way"><option>Pickup</option><option>Delivery</option></select></label>
 <label id="zipbox" hidden>Delivery ZIP code<input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+<label id="crustbox" hidden>Pizza crust<select id="crust" name="crust"><option>Regular crust</option><option>Ground chicken crust</option></select></label>
 <label class="w">Allergies and notes<textarea id="notes" name="notes" placeholder="Tell us about any allergies, or write none"></textarea></label>
 <div class="w"><button class="btn req-word" id="send">Send request</button></div>
 <div class="w" id="msg" role="status"></div>
@@ -123,6 +124,8 @@ body{--g:clamp(16px,4vw,56px);padding:clamp(8px,2.5vw,32px)}
 .split .photo{width:100%;margin:0;height:clamp(420px,50vw,620px);border-radius:14px}
 .strip{gap:14px;padding:0 var(--g) 8px}.strip img{border-radius:10px}
 .cat{margin:0 var(--g) var(--g);border-radius:14px;padding:clamp(24px,4vw,48px)}
+.split{display:block;text-align:center;padding-top:clamp(8px,2vw,24px)}.hero nav{justify-content:center}
+.split .logo{width:min(100%,600px);margin:0 auto 26px}.split p{margin-inline:auto}.split h1{max-width:none}
 .tag{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:6px;background:var(--green);color:var(--black);font-weight:600;font-size:14px}
 @media(min-width:900px){
 .menu #solo,.spec #special{grid-template-columns:repeat(6,minmax(0,1fr))}.list#solo li,.list#special li{grid-column:span 2}
@@ -146,7 +149,7 @@ if (!OPEN) {
   document.querySelectorAll('.req-word').forEach(e => e.textContent = 'Join the list');
   $('cart-title').textContent = 'Meals you like'; $('kind').options[0].textContent = 'Join the list';
 }
-const FIELDS = ['kind','name','email','phone','date','way','zip','notes'];
+const FIELDS = ['kind','name','email','phone','date','way','zip','crust','notes'];
 let qty = {};
 const item = m => `<li><img class="pic" src="images/${m.photo}.jpg" width="800" height="600" loading="lazy" alt="${m.name}"><div>${m.badge ? `<span class="tag">${m.badge}</span>` : ""}<h3>${m.name}</h3><p>${m.text}</p>${OPEN ? `<small>${m.has}</small>` : ""}<div class="buy"><b>${!OPEN ? "I want this" : m.special || !m.price ? "Priced per request" : "$" + m.price}</b><span class="step"><button type="button" data-id="${m.id}" data-n="-1" aria-label="Remove one ${m.name}">−</button><output id="q-${m.id}">0</output><button type="button" data-id="${m.id}" data-n="1" aria-label="Add one ${m.name}">+</button></span></div></div></li>`;
 $('solo').innerHTML = MEALS.filter(m => !m.family && !m.special).map(item).join('');
@@ -160,6 +163,7 @@ const draw = () => {
   MEALS.forEach(m => $('q-' + m.id).textContent = qty[m.id] || 0);
   $('cart').innerHTML = picked().map(m => `<li><span>${qty[m.id]} × ${m.name}</span><b>${!OPEN ? '' : m.special || !m.price ? 'We will quote' : '$' + m.price * qty[m.id]}</b></li>`).join('') || '<li>Add meals from the menu to see them here.</li>';
   $('total').textContent = totalText();
+  $('crustbox').hidden = !picked().some(m => m.pizza);
   $('zipbox').hidden = $('way').value !== 'Delivery';
 };
 document.addEventListener('click', e => {
@@ -187,7 +191,7 @@ form.addEventListener('submit', async e => {
   }
   const data = {Request:v.kind, Name:v.name, email:v.email, Phone:v.phone || 'Not given', Date:v.date, 'Pickup or delivery':v.way + (v.way === 'Delivery' ? ', ' + v.zip : ''), 'Allergies and notes':v.notes};
   if (!OPEN) { delete data.Date; delete data['Pickup or delivery']; data['Allergies and notes'] = v.notes || 'None given'; }
-  if (!catering) { data.Meals = picked().map(m => `${qty[m.id]} × ${m.name}`).join(', ') || 'None picked'; if (OPEN) data['Estimated total'] = totalText(); }
+  if (!catering) { data.Meals = picked().map(m => `${qty[m.id]} × ${m.name}`).join(', ') || 'None picked'; if (picked().some(m => m.pizza)) data['Pizza crust'] = v.crust; if (OPEN) data['Estimated total'] = totalText(); }
   if (!FORM_URL) return say('Preview only, nothing was sent. Taysteez would receive:\n\n' + Object.entries(data).map(([k,x]) => (k === 'email' ? 'Email' : k) + ': ' + x).join('\n'), 'ok');
   $('send').disabled = true; say('Sending your request…', '');
   try {
