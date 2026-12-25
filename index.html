@@ -109,10 +109,10 @@ input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;pa
 <aside class="sum"><h3 id="cart-title">Your meals</h3><ul id="cart"></ul><div class="tot only-open"><span>Estimated total</span><span id="total"></span></div><p class="only-open">Your final total is confirmed by reply, with any delivery fee or tax.</p></aside>
 </div></div></section>
 
-<style>.cat{background:linear-gradient(90deg,#0d0c0bf2,#0d0c0b80),url(images/catering.jpg) center/cover #0d0c0b;color:var(--ink)}.cat .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.cat p{margin-top:8px}footer{background:var(--black);color:var(--soft);padding-block:28px}footer img{width:150px;height:auto}footer .in{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}</style>
-<section class="band cat"><div class="in"><div><h2>Need catering?</h2><p>Personal and corporate catering is taken on by request, when the schedule allows.</p></div><a class="btn" href="#request" id="ask">Ask about catering</a></div></section>
+<style>.cat{background:#1d1916;color:var(--ink)}.cat .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.cat p{margin-top:8px}footer{background:var(--black);color:var(--soft);padding-block:28px}footer img{width:150px;height:auto}footer .in{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}</style>
+<section class="band cat"><div class="in"><div><h2>Need catering?</h2><p>Personal and corporate catering is taken on by request, when the schedule allows.</p><a class="btn" href="#request" id="ask">Ask about catering</a></div><img src="images/buffet.jpg" width="1100" height="1006" loading="lazy" alt="Catering table with sliced chicken, rolls, salad, herbs, cucumbers, pickled carrots and sauce"></div></section>
 </main>
-<footer class="band"><div class="in"><img src="images/logo.png" width="900" height="786" alt="Taysteez"><span>Lynnwood, Washington area</span></div></footer>
+<footer class="band"><div class="in"><img src="images/logo.png" width="900" height="786" alt="Taysteez"><div class="social" id="social"></div><span>Lynnwood, Washington area</span></div></footer>
 </div>
 <style>
 /* frame around the whole site, with photos kept inside it */
@@ -125,8 +125,13 @@ body{--g:clamp(16px,4vw,56px);padding:clamp(8px,2.5vw,32px)}
 .cat{margin:0 var(--g) var(--g);border-radius:14px;padding:clamp(24px,4vw,48px)}
 .tag{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:6px;background:var(--green);color:var(--black);font-weight:600;font-size:14px}
 @media(min-width:900px){
-.menu #solo{grid-template-columns:repeat(6,minmax(0,1fr))}.menu #solo li{grid-column:span 2}.menu #solo li:nth-child(-n+2){grid-column:span 3}
-.menu .list.fam{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}}
+.menu #solo,.spec #special{grid-template-columns:repeat(6,minmax(0,1fr))}.list#solo li,.list#special li{grid-column:span 2}
+.list#solo li:nth-child(5n+1),.list#solo li:nth-child(5n+2),.list#special li:nth-child(5n+1),.list#special li:nth-child(5n+2){grid-column:span 3}
+.menu .list.fam{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
+.menu .list.fam li:first-child{grid-column:1/-1;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:36px;align-items:center}.fam li:first-child .pic{aspect-ratio:1.8}.fam li:first-child h3{font-size:30px}.fam li:first-child p{font-size:17px}}
+.social{display:flex;flex-wrap:wrap;gap:4px 20px}.social a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.social:empty{display:none}
+.cat .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,48px);align-items:center}.cat .btn{margin-top:20px}.cat img{display:block;width:100%;height:auto;aspect-ratio:1.25;object-fit:cover;border-radius:10px}
+@media(max-width:680px){.cat .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.split{gap:26px}.split .photo{height:76vw}.strip{gap:8px}.frame{border-radius:14px}}
 </style>
 
@@ -135,6 +140,7 @@ body{--g:clamp(16px,4vw,56px);padding:clamp(8px,2.5vw,32px)}
 {
 const $ = i => document.getElementById(i), form = $('f');
 $('draft').hidden = OPEN;
+Object.entries(SOCIAL).filter(([,u]) => /^https:\/\//.test(u)).forEach(([n,u]) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = n; $('social').append(a); });
 if (!OPEN) {
   document.querySelectorAll('.only-open').forEach(e => e.hidden = true);
   document.querySelectorAll('.req-word').forEach(e => e.textContent = 'Join the list');
