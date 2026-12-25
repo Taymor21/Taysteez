@@ -17,11 +17,11 @@ const SPECIAL_DAYS = 7;     /* days of notice for the Special menu */
 
 /* SOCIAL LINKS: paste the full address between the quotes. Empty ones stay hidden. */
 const SOCIAL = {
-  Instagram: '',
+  Instagram: 'https://www.instagram.com/tay_steez/',
   TikTok: '',
   YouTube: '',
   Facebook: '',
-  Linktree: ''
+  Linktree: 'https://linktr.ee/tay_steez'
 };
 
 const MEALS = [
