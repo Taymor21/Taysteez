@@ -11,7 +11,7 @@
    badge is an optional label shown above the name
    photo is the picture's name in the images folder, without .jpg */
 
-const FORM_URL = '';        /* form service address, so requests reach your email */
+const FORM_URL = 'https://formspree.io/f/mzegygvo';        /* form service address, so requests reach your email */
 const OPEN = false;         /* false = "Opening soon, join the list", prices and allergens hidden. true = taking requests */
 const SPECIAL_DAYS = 7;     /* days of notice for the Special menu */
 
